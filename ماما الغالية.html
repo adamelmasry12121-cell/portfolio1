@@ -1,0 +1,242 @@
+\<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أعظم أم في الكون</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --rose-gradient: linear-gradient(45deg, #ff4d6d, #c9184a);
+            --dark-pink: #590d22;
+            --soft-pink: #fff0f3;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--soft-pink);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            color: var(--dark-pink);
+        }
+
+        /* حاوية العناصر العائمة */
+        .floating-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-item {
+            position: absolute;
+            user-select: none;
+            animation: floatUp linear forwards;
+            opacity: 0;
+        }
+
+        .floating-photo-circle {
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.3);
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg) scale(0.8); opacity: 0; }
+            20% { opacity: 0.7; }
+            80% { opacity: 0.7; }
+            100% { transform: translateY(-20vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* زر حرف P للموبايل */
+        #mobilePBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: var(--rose-gradient);
+            color: white;
+            border-radius: 50%;
+            border: none;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 100;
+            display: none; /* يظهر فقط في الموبايل */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            #mobilePBtn { display: block; }
+            .grand-title { font-size: 3rem !important; }
+        }
+
+        /* قسم التحية الكبرى */
+        .big-welcome {
+            height: 100vh;
+            background: #000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            color: white;
+            z-index: 10;
+        }
+
+        .overlay-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(255,77,109,0.4) 0%, rgba(0,0,0,1) 100%);
+            z-index: 1;
+        }
+
+        .welcome-content { z-index: 2; }
+
+        .grand-title {
+            font-size: 6rem;
+            font-weight: 900;
+            margin: 0;
+            background: linear-gradient(to right, #fff, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .main-content {
+            padding: 80px 20px;
+            max-width: 900px;
+            margin: auto;
+            position: relative;
+            z-index: 20;
+        }
+
+        .main-photo-container {
+            background: white;
+            padding: 15px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .main-photo { width: 100%; border-radius: 20px; display: block; }
+
+        .message-box {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            border: 3px solid var(--gold);
+        }
+
+        .btn-start {
+            margin-top: 40px;
+            padding: 18px 50px;
+            font-size: 1.6rem;
+            background: var(--rose-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="momSong" loop>
+        <source src="MOM.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="mobilePBtn" onclick="toggleMusic()">P</button>
+
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <section class="big-welcome">
+        <div class="overlay-bg"></div>
+        <div class="welcome-content">
+            <h1 class="grand-title">تَـحِيَّـة إِجْـلَال<br>لِأَعْظَمِ أُمٍّ</h1>
+            <p style="font-size: 1.5rem;">اضغطي P للتشغيل/الإيقاف 🎵</p>
+            <button class="btn-start" onclick="startApp()">ابدئي المفاجأة ❤️</button>
+        </div>
+    </section>
+
+    <div id="content" class="main-content">
+        <div class="main-photo-container">
+            <img src="IMG20240622221750.png" alt="أنا وأمي الغالية" class="main-photo">
+        </div>
+
+        <div class="message-box">
+            <h2 style="color: var(--rose-gradient); font-size: 2.5rem;">رسالة من القلب</h2>
+            <p style="font-size: 1.5rem; line-height: 1.8;">
+                أمي الغالية، في يوم عيد ميلادك، أردت أن أستخدم مهاراتي في البرمجة لأبني لكِ عالماً صغيراً يعبر عن مدى حبي لكِ. 
+                أنتِ لستِ فقط أماً، بل أنتِ المعلمة والملهمة. يا رب يحفظك لي ويخليكي دائماً منورة حياتي بضحكتك الجميلة.
+            </p>
+            <p style="font-size: 1.8rem; font-weight: 900; color: var(--gold);">بحبك يا أمي ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        const song = document.getElementById('momSong');
+
+        // دالة تشغيل/إيقاف الموسيقى
+        function toggleMusic() {
+            if (song.paused) {
+                song.play();
+            } else {
+                song.pause();
+            }
+        }
+
+        // الاستماع لحرف P في لوحة المفاتيح
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'p' || event.key === 'P') {
+                toggleMusic();
+            }
+        });
+
+        function startApp() {
+            document.getElementById('content').scrollIntoView();
+            // بدء الموسيقى تلقائياً عند أول تفاعل
+            song.play().catch(e => console.log("تحتاج ضغطة لبدء الصوت"));
+        }
+
+        // تأثير العناصر الطائرة
+        function createFloatingItems() {
+            const container = document.getElementById('floatingBg');
+            const icons = ['❤️', '💖', 'IMG20240622221750.png'];
+            
+            setInterval(() => {
+                const itemType = icons[Math.floor(Math.random() * icons.length)];
+                let element;
+
+                if (itemType.includes('.png')) {
+                    element = document.createElement('img');
+                    element.src = itemType;
+                    element.classList.add('floating-item', 'floating-photo-circle');
+                } else {
+                    element = document.createElement('div');
+                    element.classList.add('floating-item');
+                    element.innerText = itemType;
+                    element.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                }
+
+                element.style.left = Math.random() * 95 + 'vw';
+                const duration = Math.random() * 5 + 5;
+                element.style.animationDuration = duration + 's';
+                container.appendChild(element);
+                setTimeout(() => element.remove(), duration * 1000);
+            }, 600);
+        }
+
+        createFloatingItems();
+    </script>
+</body>
+</html>
